@@ -1,9 +1,9 @@
 root = true
 
-[*.bt]
+[*.{bt,ts}]
 indent_style = tab
 indent_size = 4
 
-[*.{json,yml,yaml-tmlanguage}]
+[*.{json,jsonc,yml,yaml-tmlanguage}]
 indent_style = space
 indent_size = 2

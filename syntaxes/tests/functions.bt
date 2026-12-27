@@ -11,6 +11,25 @@ fun spam_eggs() {
 fun gen[T, U](a T, b U) T {}
 //  ^^^ entity.name.function
 //     ^^^^^^ meta.generics.definition
+//     ^ ! support.type.generic
+//      ^ support.type.generic
+//       ^^ ! support.type.generic
+//         ^ support.type.generic
+//          ^ ! support.type.generic
+//            ^^^^^^^^^^^ ! support.type.generic
+
+fun (f Foo) echo[V](v V) V {}
+//          ^^^^ entity.name.function
+//               ^ support.type.generic
+
+pub fun pair[A,B](a A, b B) {
+//           ^ support.type.generic
+//             ^ support.type.generic
+    echo[A](a)
+//       ^ ! support.type.generic
+    x := values[B]
+//              ^ ! support.type.generic
+}
 
 fun (f Foo) method() {}
 //   ^ variable.parameter
@@ -44,6 +63,9 @@ fun (mutf Foo) foo() {}
 //   ^^^^ variable.parameter
 
 // INVALID CODE
+fun invalid[Type, t, K: V]() {}
+//          ^^^^^^^^^^^^^ ! support.type.generic
+
 function bad() {
 // <-- ! keyword.fun
 

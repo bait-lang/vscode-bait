@@ -51,6 +51,11 @@ repository:
             name: entity.name.function
           2:
             name: meta.generics.definition
+            patterns:
+              - match: (?:\[|,)\s*([A-Z])(?=\s*[,\]])
+                captures:
+                  1:
+                    name: support.type.generic
       - name: meta.function.call
         match: (\w+)\(
         captures:

@@ -1,0 +1,25 @@
+// SYNTAX TEST v1 "source.bait" "#constants"
+
+const ANSWER := 42
+// <----- keyword.other
+//    ^^^^^^ variable.other.constant
+//              ^^ constant.numeric
+
+pub const MAX_SIZE_2 := 8
+// <-- keyword.other
+//  ^^^^^ keyword.other
+//        ^^^^^^^^^^ variable.other.constant
+
+pub const #C.stdout := &#C.FILE
+//         ^ ! variable.other.constant
+//           ^^^^^^ variable.other.constant
+
+const #JS.process.argv := []string
+//        ^^^^^^^ ! variable.other.constant
+//                ^^^^ variable.other.constant
+
+static counter := 0
+//     ^^^^^^^ ! variable.other.constant
+
+msg := 'const NOT_A_NAME := 1'
+//            ^^^^^^^^^^ string.quoted.single

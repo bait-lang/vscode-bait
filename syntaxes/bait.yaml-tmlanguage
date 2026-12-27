@@ -7,6 +7,7 @@ fileTypes: [.bt]
 patterns:
   - include: '#attributes'
   - include: '#comments'
+  - include: '#constants'
   - include: '#types'
   - include: '#functions'
   - include: '#keywords'
@@ -29,6 +30,15 @@ repository:
     name: comment.line.double-slash
     begin: //
     end: $
+
+  constants:
+    # Foreign declarations may qualify the name, e.g. #C.stdout or #JS.process.argv.
+    match: \b(const)\s+(?:#\w+\.(?:\w+\.)?)?([a-zA-Z_]\w*)\b
+    captures:
+      1:
+        name: keyword.other
+      2:
+        name: variable.other.constant
 
   functions:
     patterns:

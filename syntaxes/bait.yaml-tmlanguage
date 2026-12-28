@@ -66,6 +66,12 @@ repository:
     patterns:
       - name: keyword.fun
         match: \bfun\b
+      - match: \b(const)\s+(?:#(?:C\.|JS\.(?:\w+\.)?))?(\w+)(?=\s*:=)
+        captures:
+          1:
+            name: keyword.other
+          2:
+            name: variable.other.constant
       - name: keyword.other
         match: \b(as|assert|const|enum|global|import|interface|mut|package|pub|static|struct|type|typeof)\b
       - name: keyword.control

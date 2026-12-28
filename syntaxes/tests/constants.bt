@@ -1,0 +1,33 @@
+// SYNTAX TEST v1 "source.bait" "Constant declarations"
+
+const MAX_SIZE := 32
+// <---- keyword.other
+//    ^^^^^^^^ variable.other.constant
+//                ^^ constant.numeric
+
+pub const lower_case := 2
+// <-- keyword.other
+//  ^^^^^ keyword.other
+//        ^^^^^^^^^^ variable.other.constant
+
+pub const #C.POLLIN := i16
+//           ^^^^^^ variable.other.constant
+//                     ^^^ support.type.builtin
+
+const #JS.process.argv := #JS.Array
+//                ^^^^ variable.other.constant
+
+fun example() {
+
+    value := MAX_SIZE
+//           ^^^^^^^^ ! variable.other.constant
+
+    text := 'const fake := 1'
+//                 ^^^^ string.quoted.single
+//                 ^^^^ ! variable.other.constant
+
+    // const FAKE := 1
+//           ^^^^ comment.line.double-slash
+//           ^^^^ ! variable.other.constant
+
+}
